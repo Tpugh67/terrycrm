@@ -21,7 +21,9 @@ export default function Counter({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [display, setDisplay] = useState(0);
+  // Start at the final value so server HTML, crawlers, screenshots and
+  // no-JS visitors never see "0%". The count-up only begins after mount.
+  const [display, setDisplay] = useState(value);
   const [started, setStarted] = useState(false);
 
   useEffect(() => {
@@ -33,6 +35,7 @@ export default function Counter({
 
     const el = ref.current;
     if (!el) return;
+    setDisplay(0);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !started) {

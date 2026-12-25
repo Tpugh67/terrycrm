@@ -286,15 +286,17 @@ function LoginForm() {
             </form>
           )}
 
-          {mode==="login"&&<p className="text-center text-sm text-slate-400 mt-4">No account? <button onClick={()=>setMode("signup")} className="text-blue-600 font-semibold hover:underline">Sign up free</button></p>}
+          {mode==="login"&&<p className="text-center text-sm text-slate-400 mt-4">No account? <button onClick={()=>setMode("signup")} className="text-blue-600 font-semibold hover:underline">Start your free trial</button></p>}
           {mode==="signup"&&(
             <>
               <p className="text-center text-sm text-slate-400 mt-4">Already have an account? <button onClick={()=>setMode("login")} className="text-blue-600 font-semibold hover:underline">Log in</button></p>
               <p className="text-center text-xs text-slate-400 mt-4">
                 By creating an account you agree to our{" "}
                 <Link href="/terms" className="underline hover:text-slate-600">Terms</Link>
+                {", "}
+                <Link href="/refund-policy" className="underline hover:text-slate-600">Refund Policy</Link>
                 {" "}and{" "}
-                <Link href="/refund-policy" className="underline hover:text-slate-600">Refund Policy</Link>.
+                <Link href="/privacy" className="underline hover:text-slate-600">Privacy Policy</Link>.
               </p>
             </>
           )}

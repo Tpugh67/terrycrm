@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HeroSection, PricingSection, FAQSection, CTASection } from "../../../components/marketing";
 import type { PricingPlan } from "../../../components/marketing";
 
@@ -21,7 +22,7 @@ const PLANS: PricingPlan[] = [
     description: "Perfect for independent professionals",
     price: "$29",
     period: "/mo",
-    scale: "1 user",
+    scale: "1 user · free for 14 days, then $29/mo",
     features: [
       "1 user",
       "Flexible, customizable pipelines",
@@ -31,7 +32,9 @@ const PLANS: PricingPlan[] = [
       "Works on phone and desktop browsers",
       "Email support",
     ],
-    cta: { label: "Start free trial", href: "/login?mode=signup&plan=solo" },
+    cta: { label: "Start your 14-day free trial", href: "/login?mode=signup&plan=solo" },
+    highlighted: true,
+    badge: "14 days free",
   },
   {
     name: "Team",
@@ -39,7 +42,6 @@ const PLANS: PricingPlan[] = [
     price: "$79",
     period: "/mo",
     scale: "Coming soon · join the waitlist",
-    highlighted: true,
     features: [
       "Up to 5 users (in development)",
       "Everything in Solo",
@@ -82,8 +84,9 @@ export default function PricingPage() {
     <>
       <HeroSection
         title="Simple, transparent pricing"
-        description="Start free for 14 days. No charge until your trial ends."
+        description="Solo is free for 14 days, then $29/month. Team and Business are coming soon."
         background="surface"
+        note={<>Card required at signup; you aren&apos;t charged until your trial ends. <Link href="/privacy" className="underline">Privacy Policy</Link></>}
       />
 
       <PricingSection plans={PLANS} columns={4} />
@@ -102,8 +105,8 @@ export default function PricingPage() {
 
       <CTASection
         title="Ready to close more deals?"
-        description="Start your free 14-day trial. No charge until it ends."
-        primaryCta={{ label: "Start free trial", href: "/login?mode=signup" }}
+        description="Start your 14-day free trial, then $29/month. You aren't charged until it ends."
+        primaryCta={{ label: "Start your 14-day free trial", href: "/login?mode=signup&plan=solo" }}
       />
     </>
   );
