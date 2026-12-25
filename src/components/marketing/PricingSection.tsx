@@ -24,6 +24,8 @@ export type PricingPlan = {
    */
   cta: { label: string; href?: string; onClick?: (billing: "monthly" | "annual") => void };
   highlighted?: boolean;
+  /** Small label above a highlighted plan, e.g. "14 days free". No badge when omitted. */
+  badge?: string;
 };
 
 export default function PricingSection({
@@ -88,9 +90,9 @@ export default function PricingSection({
                 variant={plan.highlighted ? "elevated" : "default"}
                 className={plan.highlighted ? "border-2 border-(--color-primary) relative flex flex-col" : "relative flex flex-col"}
               >
-                {plan.highlighted && (
+                {plan.highlighted && plan.badge && (
                   <Badge tone="primary" className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    Most popular
+                    {plan.badge}
                   </Badge>
                 )}
                 <h3 className="pd-text-h3 mb-1">{plan.name}</h3>

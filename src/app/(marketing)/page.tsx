@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   Workflow, Rocket, DollarSign, Timer, TrendingUp as GrowthIcon,
   MailPlus, ClipboardList, Target, MessageSquareText,
@@ -11,8 +12,6 @@ import {
   AISection,
   TrustSection,
   PricingSection,
-  AffiliateSection,
-  SDRRecruitmentSection,
   TestimonialsSection,
   CTASection,
 } from "../../components/marketing";
@@ -22,10 +21,16 @@ export default function HomePage() {
     <>
 
       <HeroSection
-        eyebrow="Free for 14 days · no charge until your trial ends"
-        title="The CRM built to help you close more deals"
-        description="Stop wrestling with generic tools. PipeDesk gives you one clean pipeline, automatic follow-up reminders, and an AI assistant built into every deal — everything you need to close more, without the busywork."
-        primaryCta={{ label: "Start free trial", href: "/login?mode=signup" }}
+        eyebrow="Solo plan · free for 14 days, then $29/month"
+        title="A CRM for solo sellers who live on follow-ups."
+        description="PipeDesk keeps your leads, deal stages, and next follow-ups in one place, with an AI assistant on every deal to help you write the next message."
+        primaryCta={{ label: "Start your 14-day free trial", href: "/login?mode=signup&plan=solo" }}
+        note={
+          <>
+            Then $29/month. Card required at signup; you aren&apos;t charged until your trial ends. Cancel anytime.{" "}
+            <Link href="/privacy" className="underline">Privacy Policy</Link>
+          </>
+        }
         visual={
           <HeroVisual
             variant="pipeline-cards"
@@ -54,9 +59,9 @@ export default function HomePage() {
         description="Not more features. The right ones, built for how you actually sell."
         columns={4}
         features={[
-          { icon: Workflow, headline: "A pipeline built for how you sell", description: "Custom stages and fields that match your sales process — not a generic funnel forced onto your business." },
+          { icon: Workflow, headline: "A pipeline built for how you sell", description: "A customizable sales pipeline that matches how you sell, not a generic funnel forced onto your business." },
           { icon: Rocket, headline: "Simple onboarding", description: "Pick your industry, and your pipeline is ready — no configuration required." },
-          { icon: DollarSign, headline: "Affordable pricing", description: "Plans start at $29/month, with every feature included, not paywalled." },
+          { icon: DollarSign, headline: "Affordable pricing", description: "Solo is $29/month after a 14-day free trial. No setup fees." },
           { icon: Timer, headline: "Fast setup", description: "Import your contacts and start working deals the same day you sign up." },
         ]}
       />
@@ -87,16 +92,18 @@ export default function HomePage() {
       />
 
       <PricingSection
-        title="Simple pricing, all plans included"
-        description="Every plan includes a 14-day free trial. Cancel anytime."
+        title="Simple pricing"
+        description="Start with Solo: free for 14 days, then $29/month. Team and Business plans are coming soon."
         plans={[
           {
             name: "Solo",
             price: "$29",
             period: "/month",
             description: "For one person running their own pipeline.",
-            features: ["1 user", "Unlimited deals", "AI deal assistant", "CSV import/export"],
-            cta: { label: "Start free trial", href: "/login?mode=signup&plan=solo" },
+            features: ["1 user", "Unlimited deals", "Follow-up reminders", "AI deal assistant", "CSV import/export"],
+            cta: { label: "Start your 14-day free trial", href: "/login?mode=signup&plan=solo" },
+            highlighted: true,
+            badge: "14 days free",
           },
           {
             name: "Team",
@@ -105,7 +112,6 @@ export default function HomePage() {
             description: "Multi-user accounts for small teams. Coming soon.",
             features: ["Up to 5 users (in development)", "Everything in Solo"],
             cta: { label: "Join the waitlist", href: "mailto:hello@pipedesk.app?subject=Team%20Plan%20Waitlist" },
-            highlighted: true,
           },
           {
             name: "Business",
@@ -118,28 +124,6 @@ export default function HomePage() {
         ]}
       />
 
-      <AffiliateSection
-        description="Share your link, earn 20% recurring commission on every customer who signs up through it — for as long as they stay."
-        stats={[{ value: 20, suffix: "%", label: "Recurring commission" }]}
-        perks={[
-          { title: "Free to join", description: "No cost, no minimum audience size required." },
-          { title: "Monthly payouts", description: "Paid out automatically once you hit the threshold." },
-          { title: "Your own link", description: "Every signup through it is tracked and attributed to you." },
-        ]}
-        cta={{ label: "Become an affiliate", href: "/affiliate/apply" }}
-      />
-
-      <SDRRecruitmentSection
-        description="Refer businesses to PipeDesk and earn 30% recurring commission every month they stay a customer."
-        stats={[{ value: 30, suffix: "%", label: "Recurring commission" }]}
-        perks={[
-          { title: "Commission-only, no cap", description: "Earn on every customer you close, every month they stay." },
-          { title: "Free CRM access", description: "Use PipeDesk yourself to manage your own leads." },
-          { title: "Sales training included", description: "Scripts and objection handling, ready to use." },
-        ]}
-        cta={{ label: "Become a sales rep", href: "/reps" }}
-      />
-
       {/* Renders nothing until real customer testimonials exist — kept in
           the page structure per the no-fabrication policy, so real quotes
           can be added later with zero layout change. */}
@@ -147,9 +131,10 @@ export default function HomePage() {
 
       <CTASection
         eyebrow="Ready when you are"
-        title="Start your free trial today"
-        description="No charge for 14 days. Cancel anytime."
-        primaryCta={{ label: "Start free trial", href: "/login?mode=signup" }}
+        title="Start your 14-day free trial"
+        description="Then $29/month. You aren't charged until your trial ends. Cancel anytime."
+        primaryCta={{ label: "Start your 14-day free trial", href: "/login?mode=signup&plan=solo" }}
+        note={<Link href="/privacy" className="underline">Privacy Policy</Link>}
       />
     </>
   );
