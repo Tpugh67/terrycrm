@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Container, Section } from "../ui/Container";
 import Button from "../ui/Button";
 import { Reveal } from "../motion";
@@ -9,6 +10,7 @@ export default function CTASection({
   description,
   primaryCta,
   secondaryCta,
+  note,
   background = "gradient",
 }: {
   eyebrow?: string;
@@ -16,6 +18,7 @@ export default function CTASection({
   description?: string;
   primaryCta: HeroCta;
   secondaryCta?: HeroCta;
+  note?: ReactNode;
   background?: "gradient" | "dark" | "alt";
 }) {
   // Inline style so no shared text class can wash this out to grey on the
@@ -38,6 +41,7 @@ export default function CTASection({
               </Button>
             )}
           </div>
+          {note && <p className="mt-6 text-sm" style={{ color: subtleColor }}>{note}</p>}
         </Reveal>
       </Container>
     </Section>

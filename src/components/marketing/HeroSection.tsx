@@ -11,6 +11,7 @@ export default function HeroSection({
   description,
   primaryCta,
   secondaryCta,
+  note,
   visual,
   background = "dark",
 }: {
@@ -19,6 +20,8 @@ export default function HeroSection({
   description?: string;
   primaryCta?: HeroCta;
   secondaryCta?: HeroCta;
+  /** Small print under the buttons (price, trial terms, privacy link). */
+  note?: ReactNode;
   /** Slot for HeroVisual, ProductScreenshot, or any illustration. */
   visual?: ReactNode;
   background?: "dark" | "surface" | "gradient";
@@ -50,6 +53,7 @@ export default function HeroSection({
                   )}
                 </div>
               )}
+              {note && <p className="mt-4 text-sm max-w-xl" style={{ color: background === "surface" ? undefined : "rgba(255,255,255,0.75)" }}>{note}</p>}
             </div>
           </Reveal>
           {visual && (
