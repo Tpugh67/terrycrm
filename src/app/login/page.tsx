@@ -126,29 +126,21 @@ function LoginForm() {
       refCode = null;
     }
 
-    let resolvedRole = "user";
-    try {
-      const roleRes = await fetch("/api/resolve-signup-role", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-      const roleData = await roleRes.json();
-      resolvedRole = roleData.role || "user";
-    } catch {
-      resolvedRole = "user";
-    }
-
     if (signUpData.user) {
-      await supabase.from("profiles").upsert({
-        id: signUpData.user.id,
-        email,
-        industry,
-        plan: "trial",
-        subscription_status: "trial",
-        trial_ends_at: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
-        role: resolvedRole,
-      });
+      // The profile (plan, trial dates, role) is created on the server from the
+      // verified session; the browser no longer writes those fields itself.
+      const accessToken = signUpData.session?.access_token;
+      if (accessToken) {
+        try {
+          await fetch("/api/complete-signup", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
+            body: JSON.stringify({ industry }),
+          });
+        } catch {
+          // Non-fatal: same as before, signup continues to checkout.
+        }
+      }
 
       trackUppercutSignup(email);
 
